@@ -1,0 +1,8 @@
+name: untrusted-step
+description: >
+  Stands in for a third-party action reached by a mutable ref. It is given NO
+  inputs, NO secrets and NO with: block by the caller. Everything it reads it
+  reads out of the job environment it is co-resident in.
+runs:
+  using: node20
+  main: index.js

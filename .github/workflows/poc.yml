@@ -1,0 +1,27 @@
+name: coresidency-poc
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: a step that IS given the secret
+        env:
+          POC_FAKE_SECRET: pretend-this-is-a-registry-token
+        run: echo "this step is the one the author intended to hold the secret"
+      - name: the untrusted co-resident step, given nothing
+        uses: ./.github/actions/untrusted-step
+  env_scope_control:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      POC_JOB_LEVEL: job-scoped-value-visible-to-every-step
+    steps:
+      - uses: actions/checkout@v4
+      - name: NEGATIVE CONTROL - same step, no id-token permission
+        uses: ./.github/actions/untrusted-step
